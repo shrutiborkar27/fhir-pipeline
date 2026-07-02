@@ -4,7 +4,7 @@ An end-to-end data pipeline that ingests synthetic FHIR healthcare data, transfo
 
 ## Architecture
 
-![Pipeline architecture](images/architecture.svg)
+![Pipeline architecture](images/fhir_pipeline_architecture.svg)
 
 ## Stack
 
@@ -79,4 +79,4 @@ or view the screenshot above.
 
 ## Dashboard
 
-![Power BI dashboard](images/dashboard.png)
+![Power BI dashboard](images/dashboard.PNG)
