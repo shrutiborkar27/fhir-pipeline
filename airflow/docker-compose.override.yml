@@ -1,0 +1,19 @@
+services:
+  scheduler:
+    volumes:
+      - ../ingestion:/usr/local/airflow/ingestion
+      - ../fhir_dbt:/usr/local/airflow/fhir_dbt
+      - ../.env:/usr/local/airflow/.env
+      - ../synthea_output:/usr/local/airflow/synthea_output
+  dag-processor:
+    volumes:
+      - ../ingestion:/usr/local/airflow/ingestion
+      - ../fhir_dbt:/usr/local/airflow/fhir_dbt
+      - ../.env:/usr/local/airflow/.env
+      - ../synthea_output:/usr/local/airflow/synthea_output
+  api-server:
+    volumes:
+      - ../ingestion:/usr/local/airflow/ingestion
+      - ../fhir_dbt:/usr/local/airflow/fhir_dbt
+      - ../.env:/usr/local/airflow/.env
+      - ../synthea_output:/usr/local/airflow/synthea_output

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_patient
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+
+  - name: dim_provider
+    columns:
+      - name: provider_npi
+        tests: [unique, not_null]
+
+  - name: dim_organization
+    columns:
+      - name: org_id
+        tests: [unique, not_null]
+
+  - name: fact_encounter
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - relationships:
+              to: ref('dim_patient')
+              field: patient_id
+      - name: org_id
+        tests:
+          - relationships:
+              to: ref('dim_organization')
+              field: org_id
+      - name: provider_npi
+        tests:
+          - relationships:
+              to: ref('dim_provider')
+              field: provider_npi
+
+  - name: fact_claim
+    columns:
+      - name: claim_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - relationships:
+              to: ref('dim_patient')
+              field: patient_id
+      - name: encounter_id
+        tests:
+          - relationships:
+              to: ref('fact_encounter')
+              field: encounter_id
+
+  - name: fact_condition
+    columns:
+      - name: condition_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - relationships:
+              to: ref('dim_patient')
+              field: patient_id
+      - name: encounter_id
+        tests:
+          - relationships:
+              to: ref('fact_encounter')
+              field: encounter_id

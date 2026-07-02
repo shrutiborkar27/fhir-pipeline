@@ -1,0 +1,96 @@
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b78"/>
+    </marker>
+    <marker id="arrowCtrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488"/>
+    </marker>
+    <style>
+      .ttl   { font-size:14px; font-weight:700; fill:#1e293b; }
+      .sub   { font-size:10.5px; fill:#51606b; }
+      .flow  { stroke:#5b6b78; stroke-width:2.5; fill:none; }
+      .ctrl  { stroke:#0d9488; stroke-width:2; fill:none; stroke-dasharray:5 4; }
+      .lbl   { font-size:10px; font-weight:600; fill:#ffffff; }
+      .title { font-size:19px; font-weight:800; fill:#1e293b; }
+      .band  { font-size:11px; font-weight:700; fill:#64748b; letter-spacing:.12em; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="620" fill="#ffffff"/>
+  <text x="40" y="36" class="title">FHIR Healthcare Data Pipeline &#8212; Architecture</text>
+
+  <!-- ============ CONTROL PLANE (top) ============ -->
+  <text x="40" y="70" class="band">ORCHESTRATION</text>
+
+  <!-- Airflow -->
+  <rect x="40" y="82" width="230" height="60" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="155" y="108" text-anchor="middle" class="ttl">Apache Airflow</text>
+  <text x="155" y="126" text-anchor="middle" class="sub">schedules &amp; runs the DAG</text>
+
+  <!-- dbt -->
+  <rect x="620" y="82" width="230" height="60" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="735" y="108" text-anchor="middle" class="ttl">dbt</text>
+  <text x="735" y="126" text-anchor="middle" class="sub">staging &#8594; marts + tests</text>
+
+  <!-- Airflow triggers dbt (horizontal, clear of everything) -->
+  <path d="M270,112 L618,112" class="ctrl" marker-end="url(#arrowCtrl)"/>
+  <rect x="392" y="101" width="106" height="22" rx="11" fill="#0d9488"/>
+  <text x="445" y="116" text-anchor="middle" class="lbl">triggers dbt</text>
+
+  <!-- ============ DATA PLANE (bottom) ============ -->
+  <text x="40" y="330" class="band">DATA FLOW</text>
+
+  <!-- row of boxes, all same band, cy=420, top=375 h=90 -->
+  <!-- Synthea -->
+  <rect x="40" y="375" width="150" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="115" y="412" text-anchor="middle" class="ttl">Synthea</text>
+  <text x="115" y="431" text-anchor="middle" class="sub">synthetic FHIR</text>
+  <text x="115" y="445" text-anchor="middle" class="sub">bundles (JSON)</text>
+
+  <!-- Python / Stage -->
+  <rect x="250" y="375" width="150" height="90" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="405" text-anchor="middle" class="ttl">Python</text>
+  <text x="325" y="423" text-anchor="middle" class="sub">load_fhir.py</text>
+  <text x="325" y="437" text-anchor="middle" class="sub">stage + COPY INTO</text>
+
+  <!-- Snowflake RAW -->
+  <rect x="460" y="375" width="150" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="535" y="405" text-anchor="middle" class="ttl">Snowflake</text>
+  <text x="535" y="423" text-anchor="middle" class="sub">RAW layer</text>
+  <text x="535" y="437" text-anchor="middle" class="sub">VARIANT (JSON)</text>
+
+  <!-- Snowflake MARTS -->
+  <rect x="670" y="375" width="150" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="745" y="405" text-anchor="middle" class="ttl">Snowflake</text>
+  <text x="745" y="423" text-anchor="middle" class="sub">MARTS (star schema)</text>
+  <text x="745" y="437" text-anchor="middle" class="sub">3 facts &#183; 4 dims</text>
+
+  <!-- Power BI -->
+  <rect x="880" y="375" width="90" height="90" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="925" y="418" text-anchor="middle" class="ttl">Power BI</text>
+  <text x="925" y="436" text-anchor="middle" class="sub">dashboard</text>
+
+  <!-- flow arrows between boxes (all at cy=420, in the clear gaps) -->
+  <path d="M190,420 L248,420" class="flow" marker-end="url(#arrow)"/>
+  <path d="M400,420 L458,420" class="flow" marker-end="url(#arrow)"/>
+  <path d="M610,420 L668,420" class="flow" marker-end="url(#arrow)"/>
+  <path d="M820,420 L878,420" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- ============ CONTROL -> DATA drops (land in gaps, never cross a box) ============ -->
+  <!-- Airflow orchestrates the Python ingestion step: drop into the gap ABOVE Python box, x=325 -->
+  <path d="M155,142 L155,300 L325,300 L325,373" class="ctrl" marker-end="url(#arrowCtrl)"/>
+  <rect x="170" y="289" width="150" height="22" rx="11" fill="#0d9488"/>
+  <text x="245" y="304" text-anchor="middle" class="lbl">runs ingestion</text>
+
+  <!-- dbt transforms RAW -> MARTS: drop into the gap BETWEEN raw and marts, x=640 -->
+  <path d="M735,142 L735,335 L640,335 L640,418" class="ctrl" marker-end="url(#arrowCtrl)"/>
+  <rect x="560" y="324" width="165" height="22" rx="11" fill="#0d9488"/>
+  <text x="642" y="339" text-anchor="middle" class="lbl">transforms RAW &#8594; MARTS</text>
+
+  <!-- legend -->
+  <line x1="40" y1="560" x2="70" y2="560" class="flow"/>
+  <text x="78" y="564" class="sub">data flow</text>
+  <line x1="170" y1="560" x2="200" y2="560" class="ctrl"/>
+  <text x="208" y="564" class="sub">orchestration (Airflow controls these steps)</text>
+</svg>

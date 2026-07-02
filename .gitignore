@@ -1,0 +1,11 @@
+.venv/
+synthea_output/
+.env
+__pycache__/
+fhir_dbt/target/
+fhir_dbt/dbt_packages/
+fhir_dbt/profiles.yml
+airflow/logs/
+synthea/
+logs/
+*.log
