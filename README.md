@@ -25,7 +25,7 @@ An end-to-end data pipeline that ingests synthetic FHIR healthcare data, transfo
 
 ### 1. Clone and set up the environment
 ```bash
-git clone https://github.com/shruti-borkar/fhir-pipeline.git
+git clone https://github.com/shrutiborkar27/fhir-pipeline.git
 cd fhir-pipeline
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
